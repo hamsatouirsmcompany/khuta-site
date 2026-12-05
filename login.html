@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>تسجيل الدخول | خُطى للحج والعمرة</title>
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--card:#ffffff;--ink:#10303d;--mute:#4f6a74;--hd:#05384f;--g:#036180;--g2:#036180;--gold:#8a5a10;--y:#e7a131;--line:#f1dfba;--tint:#fff4de;--err:#b3261e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font:16px/1.7 'IBM Plex Sans Arabic',Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--hd);border-bottom:3px solid var(--y);padding:10px max(5vw,env(safe-area-inset-right)) 10px max(5vw,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:10px}
+header a{color:#fff;text-decoration:none;font-size:.95rem;border:1px solid #fff8;padding:8px 14px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;white-space:nowrap}
+header a:hover{background:#ffffff1f}
+.wrap{flex:1;display:grid;place-items:center;padding:24px max(5vw,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left));background:linear-gradient(180deg,#05384f14,transparent)}
+.box{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 10px 30px #05384f20}
+.box img{height:78px;max-width:100%;width:auto;object-fit:contain;display:block;margin:0 auto 14px;background:#fff;border-radius:14px;padding:6px 16px}
+h1{margin:0 0 4px;font-size:1.5rem;text-align:center}
+.sub{margin:0 0 18px;text-align:center;color:var(--mute);font-size:.92rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:4px;border-radius:10px;margin-bottom:16px;border:1px solid var(--line)}
+.seg button{background:transparent;color:var(--ink);border:0;padding:8px;min-height:44px}
+.seg button.on{background:var(--hd);color:var(--y)}
+form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:.92rem;color:var(--mute)}
+input{font:inherit;font-size:16px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%}
+.pw{display:flex;align-items:stretch;border:1px solid #ecd2a0;border-radius:8px;background:var(--card);overflow:hidden}
+.pw:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.pw input{flex:1;min-width:0;border:0;border-radius:0;outline:0}
+.pw button{flex:none;border:0;border-inline-start:1px solid #ecd2a0;border-radius:0;padding:0 16px;min-height:46px;font-size:.88rem;background:var(--tint);color:var(--g);font-weight:700;width:auto}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--g2);background:var(--g2);color:#fff;padding:10px 16px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button[type=submit]{width:100%;min-height:48px;font-weight:700;background:var(--y);border-color:var(--y);color:#05384f}
+@media(hover:hover){button[type=submit]:hover:not(:disabled){filter:brightness(1.07)}.seg button:not(.on):hover{background:#0361801f}}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.msg{padding:10px;border-radius:8px;background:#b3261e22;color:var(--err);font-size:.92rem}
+.note{margin-top:14px;font-size:.85rem;color:var(--mute);text-align:center}
+.hp{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+/* موبايل */
+@media(max-width:480px){
+  .wrap{align-items:start;padding-top:16px}
+  .box{padding:20px 16px;border-radius:14px}
+  h1{font-size:1.3rem}
+  header span{font-size:.95rem}
+  header a{font-size:.88rem;padding:8px 10px}
+}
+/* شاشات قصيرة (موبايل أفقي) */
+@media(max-height:520px){.wrap{align-items:start}.box img{height:40px}}
+/* شاشات كبيرة */
+@media(min-width:900px){.box{padding:36px;width:min(480px,100%)}h1{font-size:1.7rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+header{background:#fff;border-bottom:3px solid var(--y);box-shadow:0 2px 12px #05384f12}
+header a{color:var(--g);border:1px solid #e0b46a}
+header a:hover{background:var(--tint)}
+.wrap{background:linear-gradient(180deg,var(--tint),#fff)}
+.box{border-color:var(--line);box-shadow:0 10px 30px #c98a1d22}
+.box img{background:none;padding:0;border-radius:0;height:88px}
+.seg{background:var(--tint)}
+.seg button.on{background:var(--y);color:var(--hd);font-weight:700}
+button{background:var(--y);border-color:var(--y);color:var(--hd);font-weight:700}
+.pw button{background:var(--tint);border:0;border-inline-start:1px solid #ecd2a0;color:var(--g);font-weight:700}
+input{border-color:#ecd2a0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><span style="color:var(--g);font-weight:700">خُطى للحج والعمرة</span><a href="index.html">← الرجوع للموقع</a></header>
+<div class="wrap">
+<div class="box">
+  <img src="images/logo-login.webp" width="209" height="180" alt="خُطى للحج والعمرة" onerror="this.remove()">
+  <h1 id="title">تسجيل الدخول</h1>
+  <div class="seg" role="tablist">
+    <button type="button" id="tLogin" class="on" role="tab">دخول</button>
+    <button type="button" id="tReg" role="tab">حساب جديد</button>
+  </div>
+  <form id="f" novalidate>
+    <label id="nameL" hidden>الاسم<input name="name" autocomplete="name" enterkeyhint="next" maxlength="60"></label>
+    <label id="userL" hidden>اليوزر نيم<input name="username" id="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="20" dir="ltr" style="text-align:start" placeholder="مثال: ahmed_25"></label>
+    <label id="phoneL" hidden>رقم الموبايل (الأساسي)<input name="phone" id="phone" type="tel" inputmode="numeric" autocomplete="tel" enterkeyhint="next" maxlength="11" dir="ltr" style="text-align:start" placeholder="01xxxxxxxxx"></label>
+    <label id="mailL" hidden>الإيميل (اختياري)<input name="email" id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" enterkeyhint="next" dir="ltr" style="text-align:start" placeholder="name@example.com"></label>
+    <label id="uWrap"><span id="uLbl">اليوزر نيم أو الموبايل أو الإيميل</span><input name="u" id="u" required autocomplete="username" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" dir="ltr" style="text-align:start"></label>
+    <label>كلمة السر<span class="pw"><input name="p" id="p" type="password" required autocomplete="current-password" autocapitalize="none" enterkeyhint="go" dir="ltr" style="text-align:start"><button type="button" id="eye">إظهار</button></span></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div id="err" class="msg" role="alert" hidden></div>
+    <button type="submit" id="go">دخول</button>
+  </form>
+  <p class="note" id="note" hidden></p>
+</div>
+</div>
+<script>
+// نفس رابط Apps Script اللي في common.js
+const API = 'https://script.google.com/macros/s/AKfycbxRr2PYw2kkY9TiAGVT0MfswIBsxYPtrVuRBvXjzrOTVdr7ueGHOSLjHkUEZkshPmEOFg/exec';
+const $ = s => document.querySelector(s);
+let reg = false;
+const AR = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+
+// لو داخل بالفعل، حوّله على طول
+try { const m = JSON.parse(sessionStorage.getItem('me') || 'null'); if (m && sessionStorage.getItem('t')) location.replace(m.role === 'visitor' ? 'offers.html' : 'offers.html#admin'); } catch (e) {}
+
+function mode(r) {
+  reg = r;
+  $('#tLogin').classList.toggle('on', !r); $('#tReg').classList.toggle('on', r);
+  ['#nameL', '#userL', '#phoneL', '#mailL'].forEach(s => { $(s).hidden = !r; });
+  $('#uWrap').hidden = r; $('#u').required = !r;
+  $('#title').textContent = r ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
+  $('#p').autocomplete = r ? 'new-password' : 'current-password';
+  $('#go').textContent = r ? 'إنشاء الحساب' : 'دخول';
+  $('#note').textContent = 'كلمة السر 8 حروف أو أكتر.'; $('#note').hidden = !r;
+  $('#err').hidden = true;
+}
+$('#tLogin').onclick = () => mode(false);
+$('#tReg').onclick = () => mode(true);
+$('#phone').addEventListener('input', e => { e.target.value = AR(e.target.value).replace(/\D/g, '').slice(0, 11); });
+$('#username').addEventListener('input', e => { e.target.value = e.target.value.toLowerCase().replace(/[^a-z0-9_.]/g, ''); });
+$('#eye').onclick = () => { const p = $('#p'), s = p.type === 'password'; p.type = s ? 'text' : 'password'; $('#eye').textContent = s ? 'إخفاء' : 'إظهار'; };
+
+async function call(action, data) {
+  const r = await (await fetch(API, { method: 'POST', body: JSON.stringify({ action, ...data }) })).json();
+  if (r.error) throw new Error(r.error);
+  return r;
+}
+$('#f').onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)), err = $('#err'), go = $('#go');
+  if (f.website) return; // روبوت
+  err.hidden = true; go.disabled = true;
+  try {
+    if (reg) {
+      const name = String(f.name || '').trim(), un = String(f.username || '').trim().toLowerCase(), ph = AR(f.phone || '').replace(/\D/g, ''), em = String(f.email || '').trim();
+      if (name.length < 2) throw new Error('اكتب اسمك');
+      if (!/^(?=.*[a-z])[a-z0-9_.]{3,20}$/.test(un)) throw new Error('اليوزر نيم: من 3 لـ 20 حرف إنجليزي أو أرقام أو _ أو .');
+      if (!/^01[0125]\d{8}$/.test(ph)) throw new Error('رقم الموبايل لازم يكون 11 رقم (01xxxxxxxxx)');
+      if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) throw new Error('اكتب إيميل بصيغة صحيحة مثل name@example.com');
+      if (String(f.p || '').length < 8) throw new Error('كلمة السر لازم 8 حروف أو أكتر');
+      await call('register', { name, username: un, phone: ph, email: em, password: f.p });
+      f.u = un;
+    }
+    const r = await call('login', { u: f.u, p: f.p });
+    sessionStorage.setItem('t', r.token);
+    sessionStorage.setItem('me', JSON.stringify({ name: r.name, role: r.role }));
+    location.replace(r.role === 'visitor' ? 'offers.html' : 'offers.html#admin');
+  } catch (x) {
+    err.hidden = false;
+    err.textContent = /fetch|NetworkError|JSON|Failed/i.test(x.message) ? 'مشكلة في الاتصال. جرّب تاني.' : x.message;
+    go.disabled = false;
+  }
+};
+</script>
+</body>
+</html>
