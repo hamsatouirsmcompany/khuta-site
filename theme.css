@@ -88,3 +88,11 @@ b,strong{font-weight:700}
 .hc h4,.fc h3,.ty h3{font-size:1.1rem}
 .hero2 .in{font-size:clamp(4.5rem,20vw,13rem)!important;line-height:1.15!important}
 .hero2 .stage{gap:18px;padding-block:60px 70px}
+/* أزرار كروت الرئيسية موحّدة + شبكة متساوية */
+.hm{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))!important;gap:18px!important}
+.hmc .go{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f3d88f,#e7a131)!important;color:#0b2f3a!important;border:0!important;border-radius:999px!important;padding:9px 22px!important;font-size:.92rem;font-weight:700;box-shadow:0 8px 20px #0006;transition:transform .4s var(--ease),box-shadow .4s}
+.hmc:hover .go{transform:translateY(-3px);box-shadow:0 14px 26px #0008}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+/* أزرار تانجرين متدرجة بخط أبيض */
+.hmc .go,.hero2 .cta{background:linear-gradient(135deg,#ff9a3d,#e8590c)!important;color:#fff!important;text-shadow:0 1px 2px #0004;box-shadow:0 8px 22px #e8590c66!important}
+.hmc:hover .go,.hero2 .cta:hover{box-shadow:0 14px 30px #e8590c88!important}
