@@ -45,3 +45,6 @@ if ($('#adminBtn')) $('#adminBtn').onclick = () => { location.href = 'offers.htm
   const warm = () => fetch(API + '?action=offers').then(r => r.json()).then(j => { if (j && j.offers) localStorage.setItem('hm_offers', JSON.stringify(j.offers)); }).catch(() => {});
   addEventListener('load', () => window.requestIdleCallback ? requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 1500));
 })();
+
+// شريط تقدم التمرير
+(()=>{const s=document.createElement('div');s.className='sp';document.body.appendChild(s);const u=()=>{const h=document.documentElement;s.style.transform='scaleX('+(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+')'};addEventListener('scroll',u,{passive:true});u()})();

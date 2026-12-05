@@ -1,0 +1,60 @@
+/* خُطى — تصميم جديد: أخضر-أزرق عميق + ذهبي + عاجي، وحركة ناعمة */
+:root{--bg:#fbf8f2;--ink:#14262c;--mute:#5b6f75;--hd:#0b2f3a;--g:#0f4c5c;--g2:#0f4c5c;--teal:#1b8a9b;--y:#e7a131;--gold:#9a6b14;--line:#e8dfcc;--tint:#f6efe0;--r:24px;--ease:cubic-bezier(.22,1,.36,1)}
+body{background:var(--bg);color:var(--ink)}
+.sp{position:fixed;top:0;right:0;left:0;height:3px;z-index:99;background:linear-gradient(90deg,var(--y),var(--teal));transform-origin:right;transform:scaleX(0)}
+/* الهيدر: زجاجي عائم */
+header{top:10px!important;margin:10px 3vw 0!important;border-radius:30px!important;padding:8px 18px!important;background:#ffffffd9!important;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid #fff!important;box-shadow:0 12px 40px #0b2f3a26!important}
+header>a:first-child{background:transparent!important;box-shadow:none!important;padding:0!important}
+.nv a{position:relative;color:var(--hd);border-radius:999px!important;transition:color .3s,background .3s}
+.nv a:not([aria-current]):after{content:"";position:absolute;inset-inline:14px;bottom:4px;height:2px;background:var(--y);transform:scaleX(0);transition:transform .4s var(--ease)}
+.nv a:hover:after{transform:scaleX(1)}
+.nv a[aria-current]{background:var(--hd)!important;color:#fff!important}
+/* الأزرار */
+.btn,button{border-radius:999px!important}
+.btn{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g),var(--teal));border:0!important;color:#fff;box-shadow:0 8px 22px #0f4c5c44;transition:transform .4s var(--ease),box-shadow .4s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #0f4c5c55}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(130%) skewX(-18deg)}
+.btn:hover:after{animation:shine .9s}
+.btn.o{background:transparent;color:var(--g);border:1.5px solid var(--g)!important;box-shadow:none}
+header button{border-color:var(--g)!important;color:var(--g)!important}
+/* الهيرو */
+.hero2{background:#071d25;border-bottom:0;margin:12px 3vw 0;border-radius:40px;overflow:hidden}
+.hero2 .bgm{animation:kenb 26s ease-in-out infinite alternate}
+.hero2 .shade{background:radial-gradient(120% 90% at 50% 0,#0f4c5c99,#071d25f2)!important;opacity:1!important}
+.hero2 .stage:before,.hero2 .stage:after{content:"";position:absolute;z-index:1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+.hero2 .stage:before{width:46vw;height:46vw;background:#1b8a9b;top:-12vw;right:-8vw;animation:fl1 14s ease-in-out infinite alternate}
+.hero2 .stage:after{width:38vw;height:38vw;background:#e7a131;bottom:-14vw;left:-6vw;opacity:.35;animation:fl2 17s ease-in-out infinite alternate}
+.hero2 .in{background:linear-gradient(110deg,#f3d88f,#e7a131 35%,#fff6dc 50%,#e7a131 65%,#f3d88f);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 10px 30px #0008);animation:h2rise 1.3s var(--ease) both,shim 7s linear 1.4s infinite!important}
+.hero2 .sub{color:#d9edf0;letter-spacing:.04em}
+.hero2 .kick{display:inline-block;padding:6px 18px;border-radius:999px;background:#ffffff1a;border:1px solid #ffffff33;backdrop-filter:blur(6px);color:#f3d88f}
+.hero2 .tl .y{color:#f3d88f}
+.hero2 .cta{background:linear-gradient(135deg,#f3d88f,#e7a131)!important;color:#0b2f3a!important;box-shadow:0 10px 30px #e7a13166}
+.hero2 .tk{color:#d9edf0}
+@keyframes kenb{to{transform:scale(1.14) translateY(-2%)}}
+@keyframes fl1{to{transform:translate(-8vw,10vw) scale(1.2)}}
+@keyframes fl2{to{transform:translate(10vw,-8vw) scale(1.15)}}
+@keyframes shim{to{background-position:-260% 0}}
+/* عناوين الصفحات */
+.ph{background:linear-gradient(135deg,#0b2f3a,#0f4c5c 60%,#1b8a9b)!important;color:#fff!important;margin:12px 3vw 0;border-radius:36px;padding:44px 5vw!important;text-align:center;position:relative;overflow:hidden}
+.ph:before{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:#e7a13133;filter:blur(40px);top:-120px;left:-60px;animation:fl2 12s ease-in-out infinite alternate}
+.ph h1,.ph p{position:relative;color:#fff!important}.ph p{color:#cfe6ea!important}
+main h2{color:var(--g)}main section>h2:after{content:"";display:block;width:56px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--y),#f3d88f);margin-top:10px}
+/* الكروت */
+.hmc,.fc,.ty,.hj,.gi,.hc,.bn,.pn{border-radius:var(--r)!important;border:1px solid var(--line);background:#fff;box-shadow:0 8px 28px #0b2f3a14;overflow:hidden}
+.hmc,.fc,.hc,.gi,.ty,.hj{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.hmc:hover,.fc:hover,.hc:hover,.gi:hover,.ty:hover,.hj:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 26px 54px #0b2f3a30}
+.hmc img,.gi img,.hph img{transition:transform 1s var(--ease)}.hmc:hover img,.gi:hover img,.hc:hover img{transform:scale(1.08)}
+.hmc .go{color:var(--teal);font-weight:700}
+.rv{opacity:0;transform:translateY(40px) scale(.95);filter:blur(8px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}.rv.done{filter:none}
+/* تابات وشرائح */
+.tabs button,.chips a{border-radius:999px!important;border:1px solid var(--line);background:#fff;color:var(--g);transition:all .35s var(--ease)}
+.tabs button.on{background:linear-gradient(135deg,var(--g),var(--teal))!important;color:#fff!important;border-color:transparent!important}
+.chips a:hover{background:var(--hd);color:#fff;transform:translateY(-2px)}
+/* أقسام */
+.cta2{background:linear-gradient(135deg,#0b2f3a,#0f4c5c);color:#fff;border-radius:36px}.cta2 h2,.cta2 p{color:#fff}.cta2 .btn.o{border-color:#fff!important;color:#fff}
+.vd{border-radius:36px}
+footer{background:#071d25;color:#cfe6ea;border-radius:36px 36px 0 0;margin-top:40px;padding:30px 5vw}footer a{color:#f3d88f}
+.btn.wa,#wa{border-radius:999px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.hero2 *,.hero2:before,.ph:before,.btn.wa,#wa{animation:none!important}.rv{opacity:1;transform:none;filter:none}}
