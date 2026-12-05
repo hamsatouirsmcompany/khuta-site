@@ -58,3 +58,33 @@ footer{background:#071d25;color:#cfe6ea;border-radius:36px 36px 0 0;margin-top:4
 .btn.wa,#wa{border-radius:999px;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){.hero2 *,.hero2:before,.ph:before,.btn.wa,#wa{animation:none!important}.rv{opacity:1;transform:none;filter:none}}
+
+/* ===== خط واحد ومقاسات موحّدة ===== */
+:root{--f:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+*,*::before,*::after{letter-spacing:0!important}
+body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,a,li,td,th,label,summary,figcaption,small,b,strong,.btn,.nv a,.hero2 *,.ph *,dialog,dialog *{font-family:var(--f)!important}
+body{font-size:1rem;line-height:1.85;font-weight:400}
+h1,h2,h3,h4{font-weight:700;line-height:1.4;margin-block:0 .5em}
+h1{font-size:clamp(1.8rem,4.2vw,2.6rem)}
+h2{font-size:clamp(1.45rem,3vw,2rem)}
+h3{font-size:1.2rem}h4{font-size:1.05rem}
+p,li,td,th,label,input,select,textarea{font-size:1rem}
+small,.meta,.hw,.hnote{font-size:.88rem}
+button,.btn{font-size:.95rem;font-weight:700;line-height:1.4}
+.nv a{font-size:.95rem;font-weight:500}
+.nv a[aria-current]{font-weight:700}
+b,strong{font-weight:700}
+/* الهيرو: ألوان وخطوط واضحة */
+.hero2 .tl{font-size:clamp(2rem,6vw,4.4rem);line-height:1.4;font-weight:700}
+.hero2 .tl,.hero2 .tl span:not(.y){color:#fff!important}
+.hero2 .tl .y{color:#f3d88f!important}
+.hero2 .pp{font-size:clamp(1rem,1.6vw,1.2rem);line-height:1.9;font-weight:400;color:#e3f1f3!important}
+.hero2 .sub{font-size:clamp(1.1rem,2.4vw,1.6rem);font-weight:500;color:#e3f1f3!important}
+.hero2 .kick{font-size:.95rem;font-weight:500}
+.hero2 .tk{font-size:.9rem}
+/* كروت الرئيسية */
+.hmc h3{font-size:1.3rem;font-weight:700}.hmc p{font-size:.95rem;line-height:1.8;font-weight:400}.hmc .go{font-size:.9rem;font-weight:700}
+.hc h4,.fc h3,.ty h3{font-size:1.1rem}
+.hero2 .in{font-size:clamp(4.5rem,20vw,13rem)!important;line-height:1.15!important}
+.hero2 .stage{gap:18px;padding-block:60px 70px}
