@@ -102,7 +102,7 @@ function paint() {
 }
 function tabs() {
   const num = g => +(String(g).match(/\d+/) || [0])[0], pre = g => String(g).replace(/\s*\d+\s*$/, '').trim();
-  const gs = ['', ...[...new Set(ALL.map(r => r['المجموعه']).filter(Boolean))].sort((x, y) => (pre(x).startsWith('خُطى') ? 0 : 1) - (pre(y).startsWith('خُطى') ? 0 : 1) || pre(x).localeCompare(pre(y), 'ar') || num(x) - num(y))];
+  const gs = ['', ...[...new Set(ALL.map(r => r['المجموعه']).filter(Boolean))].sort((x, y) => (/^(خُطى|همسه|همسة)/.test(pre(x)) ? 0 : 1) - (/^(خُطى|همسه|همسة)/.test(pre(y)) ? 0 : 1) || pre(x).localeCompare(pre(y), 'ar') || num(x) - num(y))];
   $('#gt').innerHTML = gs.map(g => `<button type="button" data-g="${esc(g)}" class="${g === grp ? 'on' : ''}" aria-pressed="${g === grp}">${esc(g || 'كل المجموعات')}</button>`).join('');
 }
 function cnt(el, to) {
