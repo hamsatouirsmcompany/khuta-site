@@ -60,7 +60,6 @@ footer{background:#071d25;color:#cfe6ea;border-radius:36px 36px 0 0;margin-top:4
 @media(prefers-reduced-motion:reduce){.hero2 *,.hero2:before,.ph:before,.btn.wa,#wa{animation:none!important}.rv{opacity:1;transform:none;filter:none}}
 
 /* ===== خط واحد ومقاسات موحّدة ===== */
-:root{--f:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif}
 html{font-size:16px;-webkit-text-size-adjust:100%}
 *,*::before,*::after{letter-spacing:0!important}
 body,button,input,select,textarea,h1,h2,h3,h4,h5,h6,p,a,li,td,th,label,summary,figcaption,small,b,strong,.btn,.nv a,.hero2 *,.ph *,dialog,dialog *{font-family:var(--f)!important}
@@ -93,6 +92,6 @@ b,strong{font-weight:700}
 .hmc .go{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#f3d88f,#e7a131)!important;color:#0b2f3a!important;border:0!important;border-radius:999px!important;padding:9px 22px!important;font-size:.92rem;font-weight:700;box-shadow:0 8px 20px #0006;transition:transform .4s var(--ease),box-shadow .4s}
 .hmc:hover .go{transform:translateY(-3px);box-shadow:0 14px 26px #0008}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-/* أزرار تانجرين متدرجة بخط أبيض */
-.hmc .go,.hero2 .cta{background:linear-gradient(135deg,#ff9a3d,#e8590c)!important;color:#fff!important;text-shadow:0 1px 2px #0004;box-shadow:0 8px 22px #e8590c66!important}
-.hmc:hover .go,.hero2 .cta:hover{box-shadow:0 14px 30px #e8590c88!important}
+/* أزرار بتدرّج الأخضر-الأزرق الغامق وخط أبيض */
+.hmc .go,.hero2 .cta{background:linear-gradient(180deg,#1b6a78,#175a66 25%,#10343e 70%,#0d262e)!important;color:#fff!important;text-shadow:none;border:1px solid #ffffff2e!important;box-shadow:0 8px 22px #0d262e77!important}
+.hmc:hover .go,.hero2 .cta:hover{background:linear-gradient(180deg,#217d8d,#1b6a78 25%,#134553 70%,#0d262e)!important;box-shadow:0 14px 30px #0d262e99!important}
