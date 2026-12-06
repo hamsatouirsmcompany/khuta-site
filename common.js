@@ -48,3 +48,54 @@ if ($('#adminBtn')) $('#adminBtn').onclick = () => { location.href = 'offers.htm
 
 // شريط تقدم التمرير
 (()=>{const s=document.createElement('div');s.className='sp';document.body.appendChild(s);const u=()=>{const h=document.documentElement;s.style.transform='scaleX('+(h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+')'};addEventListener('scroll',u,{passive:true});u()})();
+
+// ===== تثبيت الموقع كتطبيق (PWA) =====
+(() => {
+  if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  const standalone = matchMedia('(display-mode:standalone)').matches || navigator.standalone;
+  if (standalone) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+  let ev = null;
+  const hid = () => { try { return Date.now() - Number(localStorage.getItem('hm_ia') || 0) < 7 * 864e5; } catch (e) { return false; } };
+  function show() {
+    if (hid() || document.getElementById('ia')) return;
+    const d = document.createElement('div'); d.id = 'ia'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'تثبيت التطبيق');
+    d.innerHTML = '<img src="images/icon-192.png" alt="" width="48" height="48"><div class="it"><b>ثبّت تطبيق خُطى</b><small>' + (ios && !ev ? 'اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»' : 'افتح الموقع كتطبيق من شاشة موبايلك، بدون متجر') + '</small></div>' + (ev ? '<button type="button" class="ib">تثبيت</button>' : '') + '<button type="button" class="ix" aria-label="إغلاق">✕</button>';
+    document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
+    d.querySelector('.ix').onclick = () => { try { localStorage.setItem('hm_ia', Date.now()); } catch (e) {} d.remove(); };
+    const b = d.querySelector('.ib'); if (b) b.onclick = async () => { ev.prompt(); await ev.userChoice.catch(() => {}); ev = null; d.remove(); };
+  }
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; setTimeout(show, 3500); });
+  addEventListener('appinstalled', () => { const d = document.getElementById('ia'); if (d) d.remove(); });
+  if (ios) setTimeout(show, 5000);
+})();
+
+// ===== زر تحميل التطبيق =====
+// ملف الأندرويد: ارفع khuta.apk جنب index.html. لو مش موجود، الزر بيثبّت التطبيق من المتصفح (PWA).
+const APK_FILE = 'khuta.apk';
+(() => {
+  const b = document.getElementById('dl'); if (!b) return;
+  const b2 = document.getElementById('dl2'), m = document.getElementById('dlm');
+  const ua = navigator.userAgent, android = /android/i.test(ua), ios = /iphone|ipad|ipod/i.test(ua);
+  const done = matchMedia('(display-mode:standalone)').matches || navigator.standalone;
+  let ev = null, apk = false;
+  const say = t => { m.textContent = t; m.hidden = !t; };
+  const set = t => { b.textContent = t; };
+  if (done) { set('التطبيق مثبّت عندك ✓'); b.disabled = true; return; }
+  addEventListener('beforeinstallprompt', e => { ev = e; if (android && apk && b2) b2.hidden = false; if (!android) set('ثبّت التطبيق'); });
+  if (android) { set('تحميل التطبيق لأندرويد'); fetch(APK_FILE, { method: 'HEAD' }).then(r => { apk = r.ok; if (apk && ev && b2) b2.hidden = false; }).catch(() => {}); }
+  else if (ios) set('تثبيت على آيفون');
+  else set('ثبّت التطبيق');
+  async function pwa() {
+    if (ev) { ev.prompt(); await ev.userChoice.catch(() => {}); ev = null; return; }
+    if (ios) say('من سفاري: اضغط زر المشاركة (المربع والسهم) ثم «إضافة إلى الشاشة الرئيسية».');
+    else say('افتح الموقع من متصفح كروم على موبايلك، وهتلاقي خيار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» من قايمة المتصفح.');
+  }
+  b.onclick = () => {
+    if (android && apk) {
+      const a = document.createElement('a'); a.href = APK_FILE; a.download = 'khuta.apk'; document.body.appendChild(a); a.click(); a.remove();
+      say('بعد التحميل افتح الملف واضغط «تثبيت». لو ظهرت رسالة أمان، اسمح بالتثبيت من هذا المصدر (إعدادات ← السماح بالتثبيت من هذا المتصفح).');
+    } else pwa();
+  };
+  if (b2) b2.onclick = pwa;
+})();

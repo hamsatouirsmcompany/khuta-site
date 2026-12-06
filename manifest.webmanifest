@@ -1,0 +1,53 @@
+{
+ "name": "خُطى للحج والعمرة",
+ "short_name": "خُطى",
+ "description": "برامج الحج والعمرة، العروض، الفنادق، والبث المباشر.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fbf8f2",
+ "theme_color": "#0b2f3a",
+ "icons": [
+  {
+   "src": "images/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "images/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "images/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "العروض",
+   "url": "offers.html"
+  },
+  {
+   "name": "البث المباشر",
+   "url": "live.html"
+  },
+  {
+   "name": "الفنادق",
+   "url": "hotels.html"
+  }
+ ],
+ "id": "./index.html",
+ "categories": [
+  "travel",
+  "lifestyle"
+ ],
+ "prefer_related_applications": false
+}

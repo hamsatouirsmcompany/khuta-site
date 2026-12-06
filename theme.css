@@ -95,3 +95,17 @@ b,strong{font-weight:700}
 /* أزرار بتدرّج الأخضر-الأزرق الغامق وخط أبيض */
 .hmc .go,.hero2 .cta{background:linear-gradient(180deg,#1b6a78,#175a66 25%,#10343e 70%,#0d262e)!important;color:#fff!important;text-shadow:none;border:1px solid #ffffff2e!important;box-shadow:0 8px 22px #0d262e77!important}
 .hmc:hover .go,.hero2 .cta:hover{background:linear-gradient(180deg,#217d8d,#1b6a78 25%,#134553 70%,#0d262e)!important;box-shadow:0 14px 30px #0d262e99!important}
+
+/* بانر تثبيت التطبيق */
+#ia{position:fixed;z-index:90;inset-inline:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:460px;margin-inline:auto;display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px #0b2f3a40;transform:translateY(140%);transition:transform .7s var(--ease)}
+#ia.on{transform:none}#ia img{border-radius:12px;flex:none}#ia .it{flex:1;display:grid;line-height:1.5}#ia .it b{color:var(--hd)}#ia small{color:var(--mute);font-size:.82rem}
+#ia .ib{background:linear-gradient(180deg,#1b6a78,#10343e 70%,#0d262e);color:#fff;border:0;padding:9px 20px;font-weight:700}
+#ia .ix{background:transparent;border:0;color:var(--mute);padding:6px 8px;font-size:1rem}
+
+/* قسم تحميل التطبيق */
+.app{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:32px 0;padding:32px clamp(18px,4vw,44px);background:linear-gradient(135deg,#fff,#f3ead9);border:1px solid var(--line);border-radius:36px;box-shadow:0 14px 40px #0b2f3a14}
+.app .ap-t{flex:1 1 320px}.app h2{margin:6px 0 8px}.app p{color:var(--mute);margin:0 0 16px}
+.ap-b{display:flex;gap:10px;flex-wrap:wrap}.ap-b .btn{background:linear-gradient(180deg,#1b6a78,#175a66 25%,#10343e 70%,#0d262e);color:#fff;border:1px solid #ffffff2e!important}.ap-b .btn.o{background:transparent;color:var(--g);border:1.5px solid var(--g)!important}
+.ap-b .btn:disabled{opacity:.7;cursor:default}
+.ap-m{margin:14px 0 0!important;font-size:.9rem;background:#fff;border:1px dashed var(--teal);border-radius:14px;padding:10px 14px;color:var(--ink)!important}
+.ap-i{border-radius:34px;box-shadow:0 18px 40px #0b2f3a33;animation:bob 4s ease-in-out infinite}

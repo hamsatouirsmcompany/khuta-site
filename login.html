@@ -71,7 +71,7 @@ input{border-color:#ecd2a0}
 *{letter-spacing:0!important}button,input,select,textarea{font-family:inherit!important}
 body,button,input,select,textarea{font-family:var(--f,'SF Mada'),'IBM Plex Sans Arabic',Tahoma,sans-serif!important}
 </style>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="خُطى"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head>
 <body>
 <header><span style="color:var(--g);font-weight:700">خُطى للحج والعمرة</span><a href="index.html">← الرجوع للموقع</a></header>
 <div class="wrap">
@@ -155,5 +155,5 @@ $('#f').onsubmit = async e => {
   }
 };
 </script>
-</body>
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body>
 </html>
