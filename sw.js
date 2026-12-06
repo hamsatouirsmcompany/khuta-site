@@ -1,5 +1,5 @@
 // خُطى — Service Worker: يخلّي الموقع يشتغل كتطبيق ويفتح بسرعة حتى مع نت ضعيف
-const V='khuta-v2',SHELL=['./','index.html','offers.html','hotels.html','gallery.html','winners.html','live.html','login.html','style.css','theme.css','fonts.css','common.js','live.js','manifest.webmanifest','images/logo-header.webp','images/favicon.png','images/icon-192.png?v=2'];
+const V='khuta-v3',SHELL=['./','index.html','offers.html','hotels.html','gallery.html','winners.html','live.html','login.html','style.css','theme.css','fonts.css','common.js','kashida.js','live.js','manifest.webmanifest','images/logo-header.webp','images/favicon.png','images/icon-192.png?v=2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

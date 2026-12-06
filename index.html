@@ -54,5 +54,5 @@ addEventListener('load',()=>{const v=document.querySelector('.hero2 video');if(!
 if(c.saveData||/^(slow-2g|2g|3g)$/.test(c.effectiveType||'')||matchMedia('(max-width:900px),(prefers-reduced-motion:reduce)').matches){v.remove();return}
 (window.requestIdleCallback||setTimeout)(()=>{v.src=v.dataset.src;v.play().catch(()=>{})})});
 </script>
-</body>
+<script src="kashida.js"></script></body>
 </html>
