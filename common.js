@@ -60,7 +60,7 @@ if ($('#adminBtn')) $('#adminBtn').onclick = () => { location.href = 'offers.htm
   function show() {
     if (hid() || document.getElementById('ia')) return;
     const d = document.createElement('div'); d.id = 'ia'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'تثبيت التطبيق');
-    d.innerHTML = '<img src="images/icon-192.png" alt="" width="48" height="48"><div class="it"><b>ثبّت تطبيق خُطى</b><small>' + (ios && !ev ? 'اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»' : 'افتح الموقع كتطبيق من شاشة موبايلك، بدون متجر') + '</small></div>' + (ev ? '<button type="button" class="ib">تثبيت</button>' : '') + '<button type="button" class="ix" aria-label="إغلاق">✕</button>';
+    d.innerHTML = '<img src="images/icon-192.png?v=2" alt="" width="48" height="48"><div class="it"><b>ثبّت تطبيق خُطى</b><small>' + (ios && !ev ? 'اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»' : 'افتح الموقع كتطبيق من شاشة موبايلك، بدون متجر') + '</small></div>' + (ev ? '<button type="button" class="ib">تثبيت</button>' : '') + '<button type="button" class="ix" aria-label="إغلاق">✕</button>';
     document.body.appendChild(d); requestAnimationFrame(() => d.classList.add('on'));
     d.querySelector('.ix').onclick = () => { try { localStorage.setItem('hm_ia', Date.now()); } catch (e) {} d.remove(); };
     const b = d.querySelector('.ib'); if (b) b.onclick = async () => { ev.prompt(); await ev.userChoice.catch(() => {}); ev = null; d.remove(); };
