@@ -29,6 +29,7 @@ function setup() {
   sh('Favs').getRange('A:A').setNumberFormat('@');
   sh('Leads').getRange('D:D').setNumberFormat('@');  // موبايل الطلبات
   sh('Leads').getRange('L:L').setNumberFormat('@');  // account
+  CacheService.getScriptCache().removeAll(['h_Offers','h_Leads','h_Users','h_Log','h_Favs','h_Live','h_Winners']);
   if (!rows('Users').length) addUserRow(OWNER_USER, OWNER_NAME, 'owner', OWNER_PASS);
   if (!rows('Offers').length) seed();
 }
@@ -36,26 +37,66 @@ function setup() {
 // لو نسيت كلمة سر المدير أو غيّرت OWNER_PASS بعد setup(): غيّرها فوق ثم شغّل الدالة دي مرة واحدة
 function resetOwnerPassword() {
   addUserRow(OWNER_USER, OWNER_NAME, 'owner', OWNER_PASS);
-  CacheService.getScriptCache().remove('f_' + OWNER_USER); // يفك قفل المحاولات الغلط
+  CacheService.getScriptCache().remove('f_' + OWNER_USER); bustU(); // يفك قفل المحاولات الغلط
 }
 
-// ---------- أدوات ----------
+// ---------- أدوات (نسخة سريعة) ----------
 const now = () => new Date().toISOString();
-const sh = n => SpreadsheetApp.getActive().getSheetByName(n);
+const SS = SpreadsheetApp.getActive(), CC = CacheService.getScriptCache(), _sh = {};
+const sh = n => _sh[n] || (_sh[n] = SS.getSheetByName(n));
+const TTL = 21600; // 6 ساعات — الكاش بيتمسح لوحده مع أي تعديل (bust) أو تعديل يدوي في الشيت (onEdit)
+
+// كاش بيقسّم القيم الكبيرة (حد الكاش 100KB للقيمة) — عشان العروض ما تقعش في الشيت كل مرة
+function cget(k) {
+  const m = CC.get(k); if (m === null) return null;
+  if (m.slice(0, 2) !== '#n') return m;
+  const n = +m.slice(2), keys = []; for (let i = 0; i < n; i++) keys.push(k + '.' + i);
+  const p = CC.getAll(keys); let s = '';
+  for (let i = 0; i < n; i++) { const x = p[k + '.' + i]; if (x == null) return null; s += x; }
+  return s;
+}
+function cput(k, v, t) {
+  try {
+    const L = 30000; if (v.length <= L) { CC.put(k, v, t); return; }
+    const o = {}, n = Math.ceil(v.length / L); for (let i = 0; i < n; i++) o[k + '.' + i] = v.slice(i * L, (i + 1) * L);
+    CC.putAll(o, t); CC.put(k, '#n' + n, t);
+  } catch (x) {}
+}
+const bust = () => CC.removeAll(['pub']);   // يمسح كاش صفحة الزوار بعد أي تعديل
+const bustU = () => CC.remove('uidx');      // يمسح كاش المستخدمين
+
+function heads(n) { // عناوين الأعمدة (كاش) — بتتأكد من عدد الأعمدة عشان لو اتضاف عمود
+  const s = sh(n), lc = s.getLastColumn(), k = 'h_' + n, j = CC.get(k);
+  if (j) { const h = JSON.parse(j); if (h.length === lc) return h; }
+  const h = s.getRange(1, 1, 1, lc).getValues()[0]; CC.put(k, JSON.stringify(h), TTL); return h;
+}
 function table(n) { const s = sh(n), v = s.getDataRange().getValues(), h = v.shift(); return { s, h, v }; }
-function rows(n) { const t = table(n); return t.v.map(r => Object.fromEntries(t.h.map((k, i) => [k, r[i]]))); }
-function upsert(n, key, o, fix) { // أسرع: يقرأ العمود المفتاحي والصف المطلوب بس، ويرجّع الصف القديم
-  const s = sh(n), lc = s.getLastColumn(), lr = s.getLastRow();
-  const h = s.getRange(1, 1, 1, lc).getValues()[0], ki = h.indexOf(key);
-  let i = -1, cur = null;
-  if (lr > 1) { i = s.getRange(2, ki + 1, lr - 1, 1).getValues().findIndex(r => String(r[0]) === String(o[key])); if (i >= 0) cur = s.getRange(i + 2, 1, 1, lc).getValues()[0]; }
+function rows(n, key, test) { // قراءة مرة واحدة، وفلترة قبل بناء الكائنات (أسرع بكتير)
+  const s = sh(n), lr = s.getLastRow(), lc = s.getLastColumn(), res = [];
+  if (lr < 2) return res;
+  const v = s.getRange(1, 1, lr, lc).getValues(), h = v[0], ki = key ? h.indexOf(key) : -1;
+  for (let i = 1; i < v.length; i++) {
+    const r = v[i]; if (ki >= 0 && !test(r[ki])) continue;
+    const o = {}; for (let c = 0; c < h.length; c++) o[h[c]] = r[c]; res.push(o);
+  }
+  return res;
+}
+function findRow(s, ki, val, lr) { // رقم الصف (من 1) أو 0 — بحث سريع بدل قراءة العمود كله
+  if (lr < 2) return 0;
+  const rg = s.getRange(2, ki + 1, lr - 1, 1), f = rg.createTextFinder(String(val)).matchEntireCell(true).matchCase(true).findNext();
+  if (f) return f.getRow();
+  const i = rg.getValues().findIndex(r => String(r[0]) === String(val)); return i >= 0 ? i + 2 : 0;
+}
+function upsert(n, key, o, fix) { // يقرأ الصف المطلوب بس، ويرجّع الصف القديم
+  const s = sh(n), h = heads(n), lc = h.length, lr = s.getLastRow(), ki = h.indexOf(key);
+  const at = findRow(s, ki, o[key], lr), cur = at ? s.getRange(at, 1, 1, lc).getValues()[0] : null;
   const old = cur ? Object.fromEntries(h.map((k, c) => [k, cur[c]])) : null;
   if (fix) fix(old, o);
   const row = h.map((k, c) => o[k] !== undefined ? o[k] : (cur ? cur[c] : ''));
-  if (i >= 0) s.getRange(i + 2, 1, 1, row.length).setValues([row]); else s.appendRow(row);
+  if (at) s.getRange(at, 1, 1, row.length).setValues([row]); else s.appendRow(row);
   return old;
 }
-const bust = () => CacheService.getScriptCache().remove('pub'); // يمسح كاش صفحة الزوار بعد أي تعديل
+function append(n, o) { const h = heads(n); sh(n).appendRow(h.map(k => o[k] !== undefined ? o[k] : '')); } // إضافة صف جديد من غير أي بحث
 function log(user, action, offerId, data) { sh('Log').appendRow([now(), user, action, offerId || '', JSON.stringify(data || '')]); }
 function hash(p, s) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s + p).map(b => ('0' + (b & 255).toString(16)).slice(-2)).join(''); }
 function addUserRow(username, name, role, pass, phone, email) {
@@ -63,6 +104,7 @@ function addUserRow(username, name, role, pass, phone, email) {
   if (phone !== undefined) o.phone = phone ? "'" + phone : ''; // الأبوستروف عشان الشيت ما يشيلش الصفر من أول الرقم
   if (email !== undefined) o.email = email || '';
   upsert('Users', 'username', o, (old, n) => { n.created = old && old.created ? old.created : now(); }); // تاريخ التسجيل (بيتحفظ أول مرة بس)
+  bustU();
 }
 const phoneKey = v => normId(String(v == null ? '' : v).replace(/[^\d+]/g, ''));
 const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -82,15 +124,15 @@ function normId(v) {
 }
 
 // ---------- الدخول ----------
-function userOf(u) { // كاش 5 دقايق عشان ما نقراش شيت المستخدمين في كل طلب
-  const c = CacheService.getScriptCache(), k = 'u_' + u, j = c.get(k);
-  if (j) return JSON.parse(j);
-  const x = rows('Users').find(x => String(x.username) === String(u) && x.active === true);
-  if (!x) return null;
-  const r = { username: String(x.username), name: x.name, role: x.role }; c.put(k, JSON.stringify(r), 300); return r;
+function users() { // فهرس المستخدمين في الكاش: بدل قراءة شيت Users في كل دخول/تسجيل/طلب
+  const j = cget('uidx'); if (j) return JSON.parse(j);
+  const l = rows('Users').map(x => ({ username: String(x.username), name: x.name, role: x.role, salt: x.salt, hash: x.hash, active: x.active === true,
+    created: x.created ? String(x.created) : '', phone: x.phone ? phoneKey(x.phone) : '', email: x.email ? String(x.email).toLowerCase() : '' }));
+  cput('uidx', JSON.stringify(l), TTL); return l;
 }
+function userOf(u) { const x = users().find(x => x.username === String(u) && x.active); return x ? { username: x.username, name: x.name, role: x.role } : null; }
 function auth(token, ownerOnly, anyRole) {
-  const u = token && CacheService.getScriptCache().get('s_' + token);
+  const u = token && CC.get('s_' + token);
   if (!u) throw new Error('سجّل الدخول من جديد');
   const user = userOf(u);
   if (!user) throw new Error('الحساب موقوف');
@@ -99,13 +141,23 @@ function auth(token, ownerOnly, anyRole) {
   return user;
 }
 function login(u, p) {
-  u = normId(u); const c = CacheService.getScriptCache(), k = 'f_' + u.toLowerCase();
-  if (Number(c.get(k) || 0) >= 5) throw new Error('محاولات كتير. جرّب بعد 10 دقايق');
-  const user = rows('Users').find(x => x.active === true && (String(x.username).toLowerCase() === u.toLowerCase() || (x.phone && phoneKey(x.phone) === u) || (x.email && String(x.email).toLowerCase() === u.toLowerCase())));
-  if (!user || user.hash !== hash(p, user.salt)) { c.put(k, String(Number(c.get(k) || 0) + 1), 600); throw new Error('بيانات الدخول غلط'); }
+  u = normId(u); const k = 'f_' + u.toLowerCase(), lu = u.toLowerCase();
+  if (Number(CC.get(k) || 0) >= 5) throw new Error('محاولات كتير. جرّب بعد 10 دقايق');
+  const user = users().find(x => x.active && (x.username.toLowerCase() === lu || (x.phone && x.phone === u) || (x.email && x.email === lu)));
+  if (!user || user.hash !== hash(p, user.salt)) { CC.put(k, String(Number(CC.get(k) || 0) + 1), 600); throw new Error('بيانات الدخول غلط'); }
   const token = Utilities.getUuid() + Utilities.getUuid();
-  c.put('s_' + token, String(user.username), 21600);
+  CC.put('s_' + token, user.username, 21600);
   return { token, name: user.name, role: user.role };
+}
+
+// ---------- أدوات الأداء ----------
+function onEdit() { CC.removeAll(['pub', 'win', 'live', 'uidx']); } // أي تعديل يدوي في الشيت يمسح الكاش فيظهر فورًا
+function warm() { // بيسخّن الكاش: العروض والفائزين والبث والمستخدمين
+  doGet({ parameter: {} }); doGet({ parameter: { action: 'winners' } }); doGet({ parameter: { action: 'live' } }); users();
+}
+function installTriggers() { // شغّلها مرة واحدة: بتسخّن الكاش كل ساعة، فأول زائر ما يستناش
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'warm').forEach(t => ScriptApp.deleteTrigger(t));
+  ScriptApp.newTrigger('warm').timeBased().everyHours(1).create(); warm();
 }
 
 
@@ -115,29 +167,22 @@ function liveCfg() { try { return JSON.parse(liveKV('cfg') || '{}'); } catch (e)
 
 // ---------- الواجهة العامة ----------
 function doGet(e) {
-  const c = CacheService.getScriptCache();
-  if (e && e.parameter && e.parameter.action === 'winners') { // فائزو التيسير (ورقة Winners)
-    let w = c.get('win');
+  const act = e && e.parameter && e.parameter.action, J = s => ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.JSON);
+  if (act === 'winners') { // فائزو التيسير (ورقة Winners)
+    let w = cget('win');
     if (!w) {
-      const s = sh('Winners'), list = !s ? [] : rows('Winners').filter(r => r['اسم العميل']).map(r => ({
-        'اسم العميل': r['اسم العميل'], 'المجموعه': r['المجموعه'], 'المجاني': r['المجاني'], 'الجائزة': r['الجائزة']
-      }));
-      w = JSON.stringify({ winners: list });
-      try { c.put('win', w, 300); } catch (x) {}
+      const list = !sh('Winners') ? [] : rows('Winners').filter(r => r['اسم العميل']).map(r => ({ 'اسم العميل': r['اسم العميل'], 'المجموعه': r['المجموعه'], 'المجاني': r['المجاني'], 'الجائزة': r['الجائزة'] }));
+      w = JSON.stringify({ winners: list }); cput('win', w, TTL);
     }
-    return ContentService.createTextOutput(w).setMimeType(ContentService.MimeType.JSON);
+    return J(w);
   }
-  if (e && e.parameter && e.parameter.action === 'live') { // بيانات البث (بدون الـ WHIP السري)
-    let l = c.get('live');
-    if (!l) { l = JSON.stringify({ live: liveCfg() }); try { c.put('live', l, 30); } catch (x) {} }
-    return ContentService.createTextOutput(l).setMimeType(ContentService.MimeType.JSON);
+  if (act === 'live') { // بيانات البث (بدون الـ WHIP السري)
+    let l = cget('live'); if (!l) { l = JSON.stringify({ live: liveCfg() }); cput('live', l, 60); }
+    return J(l);
   }
-  let j = c.get('pub');
-  if (!j) {
-    j = JSON.stringify({ offers: rows('Offers').filter(o => o.status === 'active').map(o => { delete o.updatedBy; return o; }) });
-    try { c.put('pub', j, 300); } catch (x) {}
-  }
-  return ContentService.createTextOutput(j).setMimeType(ContentService.MimeType.JSON);
+  let j = cget('pub');
+  if (!j) { j = JSON.stringify({ offers: rows('Offers', 'status', v => v === 'active').map(o => { delete o.updatedBy; return o; }) }); cput('pub', j, TTL); }
+  return J(j);
 }
 
 function doPost(e) {
@@ -155,11 +200,11 @@ function doPost(e) {
         if (!/^\d{8,15}$/.test(phone)) throw new Error('اكتب رقم موبايل صحيح');
         if (email && !(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) && email.length <= 80)) throw new Error('الإيميل مش بصيغة صحيحة');
         if (String(d.password || '').length < 8) throw new Error('كلمة السر 8 حروف أو أكتر');
-        rows('Users').forEach(x => {
-          const un = String(x.username).toLowerCase();
+        users().forEach(x => {
+          const un = x.username.toLowerCase();
           if (un === username) throw new Error('اليوزر نيم ده مستخدم، اختار غيره');
-          if (un === phone || phoneKey(x.phone) === phone) throw new Error('الرقم ده مسجّل قبل كده. سجّل دخول');
-          if (email && (un === email || String(x.email || '').toLowerCase() === email)) throw new Error('الإيميل ده مسجّل قبل كده');
+          if (un === phone || x.phone === phone) throw new Error('الرقم ده مسجّل قبل كده. سجّل دخول');
+          if (email && (un === email || x.email === email)) throw new Error('الإيميل ده مسجّل قبل كده');
         });
         c.put('reg', String(n + 1), 3600);
         addUserRow(username, name, 'visitor', d.password, phone, email);
@@ -167,19 +212,20 @@ function doPost(e) {
         return out({ ok: true });
       }
       case 'favs': case 'toggleFav': {
-        const u = auth(d.token, false, true), r0 = rows('Favs').find(x => String(x.username) === u.username);
-        const set = new Set(r0 && r0.ids ? String(r0.ids).split(',') : []);
-        if (d.action === 'toggleFav') { const id = String(d.id || '').replace(/[^\w-]/g, '').slice(0, 40); if (id) { set.has(id) ? set.delete(id) : set.add(id); } upsert('Favs', 'username', { username: u.username, ids: [...set].slice(0, 100).join(',') }); }
+        const u = auth(d.token, false, true), fk = 'fv_' + u.username; let cs = CC.get(fk), set;
+        if (cs !== null) set = new Set(cs ? cs.split(',') : []);
+        else { const r0 = rows('Favs', 'username', v => String(v) === u.username)[0]; set = new Set(r0 && r0.ids ? String(r0.ids).split(',') : []); CC.put(fk, [...set].join(','), TTL); }
+        if (d.action === 'toggleFav') { const id = String(d.id || '').replace(/[^\w-]/g, '').slice(0, 40); if (id) { set.has(id) ? set.delete(id) : set.add(id); } const s = [...set].slice(0, 100).join(','); upsert('Favs', 'username', { username: u.username, ids: s }); CC.put(fk, s, TTL); }
         return out({ ids: [...set] });
       }
-      case 'myLeads': { const u = auth(d.token, false, true); return out({ leads: rows('Leads').filter(x => String(x.account) === u.username).map(x => ({ time: x.time, service: x.service, status: x.status })).reverse() }); }
+      case 'myLeads': { const u = auth(d.token, false, true); return out({ leads: rows('Leads', 'account', v => String(v) === u.username).map(x => ({ time: x.time, service: x.service, status: x.status })).reverse() }); }
       case 'lead': {
         if (d.website) return out({ ok: true }); // فخ للروبوتات
         let acc = ''; try { if (d.token) acc = auth(d.token, false, true).username; } catch (x) {}
         const name = String(d.name || '').trim().slice(0, 100), phone = String(d.phone || '').replace(/[^\d+]/g, '').slice(0, 20);
         if (name.length < 2 || phone.length < 8) throw new Error('اكتب الاسم ورقم الموبايل صح');
         const L = o => String(o || '').slice(0, 300);
-        upsert('Leads', 'id', { id: Utilities.getUuid(), time: now(), name, phone, governorate: L(d.governorate), service: L(d.service), people: L(d.people), travelDate: L(d.travelDate), payment: L(d.payment), notes: L(d.notes), status: 'جديد', account: acc });
+        append('Leads', { id: Utilities.getUuid(), time: now(), name, phone, governorate: L(d.governorate), service: L(d.service), people: L(d.people), travelDate: L(d.travelDate), payment: L(d.payment), notes: L(d.notes), status: 'جديد', account: acc });
         if (NOTIFY_EMAIL) try { MailApp.sendEmail(NOTIFY_EMAIL, 'طلب جديد من الموقع', name + ' — ' + phone + ' — ' + L(d.service)); } catch (x) {}
         return out({ ok: true });
       }
@@ -229,18 +275,18 @@ function doPost(e) {
       }
       case 'leads': auth(d.token); return out({ leads: rows('Leads').reverse() });
       case 'leadStatus': auth(d.token); upsert('Leads', 'id', { id: d.id, status: d.status }); return out({ ok: true });
-      case 'users': auth(d.token, true); return out({ users: rows('Users').filter(u => u.role !== 'visitor').map(u => ({ username: u.username, name: u.name, role: u.role, active: u.active })) });
-      case 'visitors': auth(d.token, true); return out({ visitors: rows('Users').filter(u => u.role === 'visitor').map(u => ({ username: String(u.username), name: u.name, active: u.active === true, created: u.created || '' })).reverse() }); // الأحدث الأول
+      case 'users': auth(d.token, true); return out({ users: users().filter(u => u.role !== 'visitor').map(u => ({ username: u.username, name: u.name, role: u.role, active: u.active })) });
+      case 'visitors': auth(d.token, true); return out({ visitors: users().filter(u => u.role === 'visitor').map(u => ({ username: u.username, name: u.name, active: u.active, created: u.created || '' })).reverse() }); // الأحدث الأول
       case 'addUser': {
         const u = auth(d.token, true);
         if (!/^[a-zA-Z0-9_.@-]{3,40}$/.test(d.username) || String(d.password).length < 8) throw new Error('اسم المستخدم 3 حروف إنجليزي أو أكتر، وكلمة السر 8 أو أكتر');
-        if (rows('Users').some(x => String(x.username) === d.username)) throw new Error('اسم المستخدم موجود');
+        if (users().some(x => x.username === d.username)) throw new Error('اسم المستخدم موجود');
         addUserRow(d.username, d.name, 'staff', d.password); log(u.username, 'addUser', '', d.username); return out({ ok: true });
       }
       case 'setActive': {
         const u = auth(d.token, true);
         if (d.username === u.username) throw new Error('مينفعش توقف حسابك');
-        upsert('Users', 'username', { username: d.username, active: !!d.active }); CacheService.getScriptCache().remove('u_' + d.username); log(u.username, 'setActive', '', d); return out({ ok: true });
+        upsert('Users', 'username', { username: d.username, active: !!d.active }); bustU(); log(u.username, 'setActive', '', d); return out({ ok: true });
       }
       case 'liveGet': auth(d.token); return out({ live: liveCfg(), whip: liveKV('whip') });
       case 'liveSave': {
@@ -249,7 +295,7 @@ function doPost(e) {
         if (cfg.url && !/^https:\/\//i.test(cfg.url.replace(/^[^h]*(?=https)/i, ''))) throw new Error('اللينك لازم يبدأ بـ https');
         upsert('Live', 'key', { key: 'cfg', value: JSON.stringify(cfg) });
         if (d.whip !== undefined) upsert('Live', 'key', { key: 'whip', value: S(d.whip, 500) });
-        CacheService.getScriptCache().remove('live'); log(u.username, 'live', '', { status: cfg.status, title: cfg.title }); return out({ ok: true });
+        CC.remove('live'); log(u.username, 'live', '', { status: cfg.status, title: cfg.title }); return out({ ok: true });
       }
       default: throw new Error('طلب غير معروف');
     }
