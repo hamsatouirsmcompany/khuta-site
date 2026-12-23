@@ -112,7 +112,7 @@ main section{margin-block:0 36px}
 /* الهيدر واللوجو */
 header{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex-wrap:nowrap;z-index:50!important}
 header>a:first-child{flex:none;display:flex!important;align-items:center;line-height:0}
-header>a:first-child img{height:68px!important;width:auto!important;object-fit:contain;display:block}
+header>a:first-child img{height:76px!important;width:auto!important;object-fit:contain;display:block}
 .nv{display:flex;align-items:center;gap:4px;flex:1;justify-content:center;min-width:0;overflow-x:auto;scrollbar-width:none}
 .nv::-webkit-scrollbar{display:none}
 .nv a{white-space:nowrap;padding:8px 14px;text-decoration:none}
@@ -133,10 +133,10 @@ table{border-collapse:collapse;max-width:100%}
 .tw,.admin-t,#admin table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
 /* فوتر وواتساب */
 footer{line-height:2;text-align:center;font-size:.92rem;overflow-wrap:anywhere}footer a{text-decoration:none;border-bottom:1px dashed #e6cf9488}
-#wa{position:fixed;z-index:60;inset-inline-end:16px;bottom:max(16px,env(safe-area-inset-bottom));box-shadow:0 10px 26px #0a2c4766}
+#wa{position:fixed;z-index:60;width:auto;inset-inline-start:max(16px,env(safe-area-inset-left));inset-inline-end:auto;bottom:max(16px,env(safe-area-inset-bottom));padding:12px 22px;box-shadow:0 10px 26px #0a2c4766}
 @media(max-width:900px){
   header{margin:8px 2.5vw 0!important;padding:6px 12px!important;border-radius:24px!important;flex-wrap:wrap}
-  header>a:first-child img{height:54px!important}
+  header>a:first-child img{height:60px!important}
   .nv{order:3;flex-basis:100%;justify-content:flex-start;padding-bottom:4px}
   .hero2,.ph{margin-inline:2.5vw;border-radius:28px}
   .ph{padding:32px 5vw!important}
@@ -151,3 +151,16 @@ footer{line-height:2;text-align:center;font-size:.92rem;overflow-wrap:anywhere}f
 }
 body>main,body>footer,body>.hero2,body>.ph,body>section{width:auto;align-self:stretch}
 body>main{width:100%}
+
+/* إصلاح المربع الغامق ورا كلمة خُطى في الهيرو: الظل كان بيتقص جوه الـ mask */
+.hero2 .in{text-shadow:none!important;filter:none!important}
+.hero2 .sc{filter:drop-shadow(0 10px 28px #041c2e99)}
+header{padding-block:6px!important}
+
+/* محاذاة حواف المحتوى مع حواف الهيدر والهيرو + حد أقصى للشاشات العريضة */
+header,.hero2,.ph{margin-inline:max(3vw,calc((100vw - 1380px)/2))!important}
+main{max-width:none!important;padding-inline:max(3vw,calc((100vw - 1380px)/2))!important}
+footer{padding-inline:max(3vw,calc((100vw - 1380px)/2))}
+@media(max-width:900px){header,.hero2,.ph{margin-inline:2.5vw!important}main{padding-inline:2.5vw!important}}
+.nv{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
+@media(min-width:901px){.nv{-webkit-mask-image:none;mask-image:none}}

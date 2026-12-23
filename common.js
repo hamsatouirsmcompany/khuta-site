@@ -99,3 +99,6 @@ const APK_FILE = 'khuta.apk';
   };
   if (b2) b2.onclick = pwa;
 })();
+
+// القايمة على الموبايل: بنوصّل الصفحة الحالية لنص الشاشة عشان ما تبقاش مقصوصة
+(() => { const a = document.querySelector('.nv a[aria-current]'), n = document.querySelector('.nv'); if (a && n && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; })();
