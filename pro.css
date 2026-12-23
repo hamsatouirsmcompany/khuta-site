@@ -1,0 +1,59 @@
+/* ===== خُطى PRO — طبقة التصميم المتقدمة: حركة + زجاج + تفاعل ===== */
+:root{--glow:#2f93b5;--gold:#c9a24a;--red:#a83b34;--navy:#062a45;--spring:cubic-bezier(.34,1.56,.64,1)}
+::selection{background:#c9a24a;color:#062a45}
+html{scrollbar-width:thin;scrollbar-color:#2f93b5 transparent}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:linear-gradient(#2f93b5,#0a4468);border-radius:10px;border:2px solid #f7f9fb}
+/* خلفية Aurora متحركة ناعمة */
+body{background:#f7f9fb}
+body:before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;background:
+ radial-gradient(40vmax 40vmax at 15% 10%,#2f93b522,transparent 60%),radial-gradient(35vmax 35vmax at 90% 20%,#c9a24a1f,transparent 60%),
+ radial-gradient(45vmax 45vmax at 70% 95%,#a83b3414,transparent 60%);animation:aur 22s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(-4vmax,3vmax,0) rotate(6deg) scale(1.08)}}
+/* انتقال الصفحات */
+body{animation:pgIn .7s var(--ease,ease) both}
+body.leaving{opacity:0;transform:translateY(-8px) scale(.995);transition:.28s ease}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* هيدر زجاجي ينكمش مع التمرير */
+header{background:#ffffffc7!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border:1px solid #ffffffb0;box-shadow:0 8px 30px #062a4518;transition:padding .35s,box-shadow .35s,transform .35s}
+header.sc{box-shadow:0 14px 40px #062a4530;padding-block:2px!important}
+header.sc>a:first-child img{height:56px!important}
+header>a:first-child img{transition:height .35s,transform .5s var(--spring)}header>a:first-child:hover img{transform:scale(1.08) rotate(-2deg)}
+.nv a{position:relative;border-radius:999px;transition:color .25s,background .25s,transform .25s}
+.nv a:not([aria-current]):hover{background:#2f93b51a;color:var(--navy);transform:translateY(-1px)}
+.nv a[aria-current]{box-shadow:0 6px 18px #062a4540}
+/* أزرار: لمعة + ضغط + ريبل */
+.btn,button{position:relative;overflow:hidden;transition:transform .25s var(--spring),box-shadow .3s,filter .25s}
+.btn:before,button:not(.ix):not(.ib):before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(120%);transition:transform .7s}
+.btn:hover:before,button:hover:before{transform:translateX(-120%)}
+.btn:active,button:active{transform:scale(.95)}
+.rp{position:absolute;border-radius:50%;background:#ffffff66;transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+/* كروت: إمالة ثلاثية الأبعاد + إضاءة تتبع الماوس */
+.fc,.hc,.hmc,.ty,.hj,.gi,.vd-f{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .35s ease-out,box-shadow .35s;position:relative;transform-style:preserve-3d}
+.fc:after,.hc:after,.hmc:after,.ty:after,.hj:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--mx) var(--my),#c9a24a2e,transparent 55%)}
+.fc:hover:after,.hc:hover:after,.hmc:hover:after,.ty:hover:after,.hj:hover:after{opacity:1}
+.fc:hover,.hc:hover,.hmc:hover,.ty:hover,.hj:hover{box-shadow:0 24px 50px #062a4528,0 0 0 1px #c9a24a55}
+.hmc img,.hc img,.fc img,.gi img{transition:transform .9s var(--ease,ease),filter .5s}
+/* ظهور العناصر: مقاسات متنوعة */
+.rv{opacity:0;transform:translateY(34px) scale(.96);filter:blur(6px);transition:opacity .9s var(--ease,ease),transform .9s var(--ease,ease),filter .9s}
+.rv.in{opacity:1;transform:none;filter:none}
+/* عناوين الأقسام */
+main h2{position:relative;display:inline-block}
+main h2:after{content:"";display:block;height:4px;width:0;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--gold),var(--glow));transition:width 1s var(--ease,ease) .2s}
+main .in h2:after,main h2.in:after,main section.in h2:after,h2.vw:after{width:72px}
+/* هيرو: جسيمات ذهبية + لمعان اللوجو */
+.pt{position:absolute;bottom:-10px;border-radius:50%;background:radial-gradient(circle,#e6cf94,#c9a24a00 70%);pointer-events:none;opacity:0;animation:pt linear infinite;z-index:1}
+@keyframes pt{10%{opacity:.9}to{transform:translate3d(var(--dx),-105vh,0) scale(.4);opacity:0}}
+.hero2 .stage:after,.ph:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffff12 50%,transparent 60%);background-size:250% 100%;animation:sweep 8s ease-in-out infinite}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+/* توهج المؤشر (ديسكتوب) */
+#cg{position:fixed;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,#2f93b51c,transparent 65%);transition:opacity .4s;opacity:0;will-change:transform}
+/* تحميل الصور والهياكل */
+img{transition:opacity .6s}img.ld{opacity:0}
+.sk{background:linear-gradient(90deg,#e4eef6 25%,#f4f8fb 50%,#e4eef6 75%);background-size:200% 100%;animation:sk 1.4s infinite;border-radius:16px;min-height:120px}
+@keyframes sk{to{background-position:-200% 0}}
+/* واتساب */
+#wa{animation:waPulse 2.6s ease-in-out infinite}
+@keyframes waPulse{0%,100%{box-shadow:0 10px 26px #1f9d5566,0 0 0 0 #1f9d5555}50%{box-shadow:0 10px 26px #1f9d5566,0 0 0 14px #1f9d5500}}
+@media(hover:none){#cg{display:none}.fc,.hc,.hmc,.ty,.hj,.gi{transform:none!important}}
+@media(prefers-reduced-motion:reduce){body,body:before,.pt,#wa,.hero2 .stage:after,.ph:after{animation:none!important}.rv{opacity:1;transform:none;filter:none}}
