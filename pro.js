@@ -20,6 +20,11 @@
   // الصور تظهر بنعومة لما تتحمّل
   const fade = i => { if (i.complete) return; i.classList.add('ld'); i.addEventListener('load', () => i.classList.remove('ld'), { once: true }); i.addEventListener('error', () => i.classList.remove('ld'), { once: true }); };
   const imgs = () => $$('img:not([data-f])').forEach(i => { i.dataset.f = 1; fade(i); }); imgs(); new MutationObserver(imgs).observe(document.body, { childList: true, subtree: true });
+  // ظهور العناصر عند التمرير — مراقب مستقل بيشتغل على أي عنصر .rv (حتى لو اتضاف بعد التحميل)
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .05 });
+  const scanRv = () => $$('.rv:not(.in):not([data-ro])').forEach(el => { el.dataset.ro = 1; rio.observe(el); }); scanRv();
+  new MutationObserver(scanRv).observe(document.body, { childList: true, subtree: true });
+  addEventListener('load', () => setTimeout(() => $$('.rv:not(.in)').forEach(el => { const r = el.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) el.classList.add('in'); }), 1500));
   if (rm) return;
   // إمالة 3D + إضاءة تتبع المؤشر على الكروت
   if (fine) {
