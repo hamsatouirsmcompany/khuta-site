@@ -83,7 +83,7 @@ const APK_FILE = 'khuta.apk';
   const set = t => { b.textContent = t; };
   if (done) { set('التطبيق مثبّت عندك ✓'); b.disabled = true; return; }
   addEventListener('beforeinstallprompt', e => { ev = e; if (android && apk && b2) b2.hidden = false; if (!android) set('ثبّت التطبيق'); });
-  if (android) { set('تحميل التطبيق لأندرويد'); fetch(APK_FILE, { method: 'HEAD' }).then(r => { apk = r.ok; if (apk && ev && b2) b2.hidden = false; }).catch(() => {}); }
+  if (android) { set('تحميل التطبيق لأندرويد'); fetch(APK_FILE, { method: 'HEAD' }).then(r => { apk = r.ok && Number(r.headers.get('content-length')) > 1000000; if (apk && ev && b2) b2.hidden = false; }).catch(() => {}); }
   else if (ios) set('تثبيت على آيفون');
   else set('ثبّت التطبيق');
   async function pwa() {
