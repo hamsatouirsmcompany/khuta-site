@@ -47,3 +47,7 @@
     if (el.dataset.count) { const to = +el.dataset.count, t0 = performance.now(), f = n => { const k = Math.min(1, (n - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US') + (el.dataset.sfx || ''); k < 1 && requestAnimationFrame(f); }; requestAnimationFrame(f); } }), { threshold: .4 });
   $$('main h2,[data-count]').forEach(el => io.observe(el));
 })();
+// زرار الرجوع لأعلى الصفحة
+(() => { const u = document.createElement('button'); u.id = 'up'; u.type = 'button'; u.setAttribute('aria-label', 'أعلى الصفحة'); u.textContent = '↑';
+  u.onclick = () => scrollTo({ top: 0, behavior: 'smooth' }); document.body.appendChild(u);
+  addEventListener('scroll', () => u.classList.toggle('on', scrollY > 700), { passive: true }); })();
