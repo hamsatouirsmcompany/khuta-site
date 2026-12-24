@@ -8,20 +8,25 @@ import 'api.dart';
 import 'splash.dart';
 import 'admin_offers.dart';
 import 'broadcast.dart';
+import 'push.dart';
 
 const navy = Color(0xFF062A45), gold = Color(0xFFC9A24A), tint = Color(0xFFEEF4F8);
 const khutaRed = Color(0xFFA83B34);
+
+final navKey = GlobalKey<NavigatorState>();
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Api.init();
   runApp(const HamsaApp());
+  unawaited(Push.init(navKey)); // إشعارات العروض الجديدة (من غير ما تعطّل فتح التطبيق)
 }
 
 class HamsaApp extends StatelessWidget {
   const HamsaApp({super.key});
   @override
   Widget build(BuildContext context) => MaterialApp(
+        navigatorKey: navKey,
         title: 'خُطى للحج والعمرة',
         debugShowCheckedModeBanner: false,
         locale: const Locale('ar'),

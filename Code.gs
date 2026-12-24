@@ -161,6 +161,32 @@ function installTriggers() { // شغّلها مرة واحدة: بتسخّن ا�
 }
 
 
+// ---------- إشعارات العروض الجديدة (Firebase Cloud Messaging) ----------
+// الإعداد مرة واحدة: الصق محتوى ملف الـ Service Account (JSON) في Project Settings > Script properties باسم FCM_SA
+function fcmToken_() {
+  const c = CC.get('fcm_tok'); if (c) return c;
+  const raw = PropertiesService.getScriptProperties().getProperty('FCM_SA'); if (!raw) return null;
+  const sa = JSON.parse(raw), t = Math.floor(Date.now() / 1000), b = s => Utilities.base64EncodeWebSafe(s).replace(/=+$/, '');
+  const head = b(JSON.stringify({ alg: 'RS256', typ: 'JWT' })), claim = b(JSON.stringify({ iss: sa.client_email, scope: 'https://www.googleapis.com/auth/firebase.messaging', aud: 'https://oauth2.googleapis.com/token', iat: t, exp: t + 3600 }));
+  const sig = Utilities.base64EncodeWebSafe(Utilities.computeRsaSha256Signature(head + '.' + claim, sa.private_key)).replace(/=+$/, '');
+  const r = UrlFetchApp.fetch('https://oauth2.googleapis.com/token', { method: 'post', muteHttpExceptions: true, payload: { grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: head + '.' + claim + '.' + sig } });
+  const j = JSON.parse(r.getContentText()); if (!j.access_token) throw new Error('FCM auth: ' + r.getContentText().slice(0, 200));
+  CC.put('fcm_tok', j.access_token, 3300); return j.access_token;
+}
+function pushOffer(o) { // بيبعت إشعار لكل اللي مثبّتين التطبيق — مرة واحدة بس لكل عرض
+  try {
+    if (!o || !o.id) return; const P = PropertiesService.getScriptProperties(), pk = 'p_' + o.id;
+    if (P.getProperty(pk)) return;
+    const tok = fcmToken_(); if (!tok) return;
+    const pid = JSON.parse(P.getProperty('FCM_SA')).project_id, price = o.priceFrom || o.price;
+    const body = String(o.title || 'عرض جديد').slice(0, 120) + (price ? ' — ' + price + (/^\d+$/.test(String(price)) ? ' ج.م' : '') : '');
+    const res = UrlFetchApp.fetch('https://fcm.googleapis.com/v1/projects/' + pid + '/messages:send', { method: 'post', contentType: 'application/json', headers: { Authorization: 'Bearer ' + tok }, muteHttpExceptions: true,
+      payload: JSON.stringify({ message: { topic: 'offers', notification: { title: 'عرض جديد من خُطى 🕋', body }, data: { type: 'offer', offerId: String(o.id) }, android: { priority: 'HIGH', notification: { channel_id: 'offers' } } } }) });
+    if (res.getResponseCode() === 200) P.setProperty(pk, '1'); else log('system', 'push-fail', o.id, res.getContentText().slice(0, 300));
+  } catch (e) { try { log('system', 'push-error', o && o.id, String(e).slice(0, 300)); } catch (x) {} }
+}
+function testPush() { pushOffer({ id: 'test-' + Date.now(), title: 'إشعار تجريبي من خُطى' }); } // شغّلها من المحرر عشان تجرّب
+
 // ---------- البث المباشر (ورقة Live: cfg عام، whip سري) ----------
 const liveKV = k => { if (!sh('Live')) return ''; const r = rows('Live').find(x => x.key === k); return r ? String(r.value) : ''; };
 function liveCfg() { try { return JSON.parse(liveKV('cfg') || '{}'); } catch (e) { return {}; } }
@@ -236,6 +262,7 @@ function doPost(e) {
         o.id = o.id || Utilities.getUuid(); o.updatedBy = u.username; o.updatedAt = now();
         const old = upsert('Offers', 'id', o, (old, n) => { if (u.role !== 'owner') n.status = old ? old.status : 'active'; }); // الموظف ما يغيّرش الإخفاء
         bust(); log(u.username, old ? 'edit' : 'add', o.id, { before: old, after: o });
+        if (!old && o.status === 'active') pushOffer(o); // عرض جديد ظاهر → إشعار
         return out({ ok: true, id: o.id });
       }
       case 'patchOffers': { // تعديل/إخفاء عدة عروض دفعة واحدة (قراءة وكتابة واحدة بس)
@@ -270,7 +297,8 @@ function doPost(e) {
       }
       case 'setStatus': {
         const u = auth(d.token, true);
-        upsert('Offers', 'id', { id: d.id, status: d.status, updatedBy: u.username, updatedAt: now() }); bust();
+        const was = upsert('Offers', 'id', { id: d.id, status: d.status, updatedBy: u.username, updatedAt: now() }); bust();
+        if (d.status === 'active' && was && was.status !== 'active') pushOffer(was); // عرض كان مخفي واتنشر → إشعار (مرة واحدة بس)
         log(u.username, d.status === 'active' ? 'show' : 'hide', d.id); return out({ ok: true });
       }
       case 'leads': auth(d.token); return out({ leads: rows('Leads').reverse() });
