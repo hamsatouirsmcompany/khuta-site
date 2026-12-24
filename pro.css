@@ -57,3 +57,28 @@ img{transition:opacity .6s}img.ld{opacity:0}
 @keyframes waPulse{0%,100%{box-shadow:0 10px 26px #1f9d5566,0 0 0 0 #1f9d5555}50%{box-shadow:0 10px 26px #1f9d5566,0 0 0 14px #1f9d5500}}
 @media(hover:none){#cg{display:none}.fc,.hc,.hmc,.ty,.hj,.gi{transform:none!important}}
 @media(prefers-reduced-motion:reduce){body,body:before,.pt,#wa,.hero2 .stage:after,.ph:after{animation:none!important}.rv{opacity:1;transform:none;filter:none}}
+
+/* ===== أقسام التسويق: ليه خُطى / خطوات الحجز / الأسئلة / دعوة أخيرة ===== */
+.sec-h{text-align:center;max-width:680px;margin:0 auto 28px}.sec-h p{color:#586d80;margin-top:6px}.sec-h h2{display:block}.sec-h h2:after{margin-inline:auto}
+.why,.steps,.faq{margin-block:56px}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.wc{background:#fff;border:1px solid #d9e5ed;border-radius:24px;padding:26px 22px;transition:transform .4s var(--spring),box-shadow .4s,border-color .4s;transition-delay:calc(var(--i)*.08s)}
+.wc:hover{transform:translateY(-8px);box-shadow:0 22px 44px #062a4522;border-color:#c9a24a88}
+.wc i{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;font-style:normal;font-size:1.6rem;margin-bottom:14px;background:linear-gradient(135deg,#eef4f8,#fff);box-shadow:inset 0 0 0 1px #d9e5ed,0 8px 18px #062a4512;transition:transform .5s var(--spring)}
+.wc:hover i{transform:rotate(-8deg) scale(1.12)}.wc h3{color:#062a45;margin:0 0 6px}.wc p{color:#586d80;margin:0;line-height:1.8}
+.sg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;counter-reset:s;position:relative}
+.sg li{position:relative;background:linear-gradient(160deg,#fff,#eef4f8);border:1px solid #d9e5ed;border-radius:24px;padding:62px 20px 22px;text-align:center;transition-delay:calc(var(--i)*.12s)}
+.sg b{position:absolute;top:-22px;inset-inline:0;margin:auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;color:#062a45;background:linear-gradient(135deg,#e6cf94,#c9a24a);box-shadow:0 10px 22px #c9a24a66,0 0 0 6px #f7f9fb;animation:bob 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.4s)}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.sg h3{color:#062a45;margin:0 0 6px}.sg p{color:#586d80;margin:0}
+.fl{max-width:780px;margin:auto;display:grid;gap:12px}
+.fl details{background:#fff;border:1px solid #d9e5ed;border-radius:18px;overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.fl details[open]{border-color:#2f93b5;box-shadow:0 14px 34px #062a4518}
+.fl summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;color:#062a45;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fl summary::-webkit-details-marker{display:none}.fl summary:after{content:"+";font-size:1.6rem;line-height:1;color:#c9a24a;transition:transform .4s var(--spring)}
+.fl details[open] summary:after{transform:rotate(135deg)}
+.fl details p{margin:0;padding:0 22px 20px;color:#586d80;line-height:1.9;animation:fq .45s ease}@keyframes fq{from{opacity:0;transform:translateY(-8px)}}
+.cta2{background:linear-gradient(135deg,#062a45,#0a4468 55%,#2f93b5);color:#fff;border-radius:32px;position:relative;overflow:hidden;box-shadow:0 30px 60px #062a4540}
+.cta2:before{content:"";position:absolute;width:420px;height:420px;inset-inline-end:-120px;top:-160px;border-radius:50%;background:radial-gradient(circle,#c9a24a55,transparent 65%);animation:aur 12s ease-in-out infinite alternate}
+.cta2 h2{color:#fff;display:block}.cta2 h2:after{margin-inline:auto}.cta2 p{color:#e4eff6;max-width:560px;margin:8px auto 18px}
+.cta2 .btn:not(.o){background:linear-gradient(135deg,#e6cf94,#c9a24a);color:#062a45}.cta2 .btn.o{border-color:#ffffff88;color:#fff;background:transparent}
